@@ -36,6 +36,11 @@ No build tools or package installation are required.
 3. Under **Build and deployment**, select **Deploy from a branch**.
 4. Select `main` and `/ (root)`, then save.
 5. Wait for GitHub Pages to publish the site. The URL will appear in the Pages settings.
+## Live Portfolio
+https://asadullah-robotics-eng-portfolio.netlify.app
+
+## Featured Project
+https://doznix.netlify.app
 
 ## Contact
 
