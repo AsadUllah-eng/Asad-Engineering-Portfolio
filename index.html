@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3efe5">
+<title>Engineering Portfolio — Asad Ullah</title>
+<style>
+
+:root{
+  --bg:#f3efe5;
+  --panel:#fffdf7;
+  --line:#d8d0bf;
+  --ink:#202b24;
+  --muted:#69766b;
+  --blue:#356b4b;
+  --lime:#bd633f;
+  --max:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.top{
+  position:sticky;top:0;z-index:10;background:#f3efe5ed;
+  border-bottom:1px solid var(--line);backdrop-filter:blur(14px)
+}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:850;letter-spacing:.09em;display:flex;gap:12px;align-items:center;font-size:12px}
+.mark{
+  width:36px;height:36px;border:1px solid var(--blue);display:grid;place-items:center;
+  color:var(--blue);font:700 13px/1 "IBM Plex Mono",monospace;background:var(--panel)
+}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.navlinks a{transition:color .2s}
+.navlinks a:hover{color:var(--lime)}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:800}
+.hero{
+  padding:104px 0 86px;
+  background:
+    radial-gradient(ellipse at 85% 15%,#d9e0ce 0,transparent 35%),
+    linear-gradient(120deg,#eee8d9,#f7f4eb 58%,#e8e5d8);
+  border-bottom:1px solid var(--line);position:relative;overflow:hidden
+}
+.hero:after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(#536b5610 1px,transparent 1px),linear-gradient(90deg,#536b5610 1px,transparent 1px);
+  background-size:42px 42px;pointer-events:none
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(48px,7vw,84px);line-height:.98;letter-spacing:-.065em;margin:18px 0 22px}
+.hero h1 span{color:var(--blue)}
+.lead{font-size:19px;color:#58675c;max-width:680px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.tag{border:1px solid #c9c5b6;background:#f8f5ec;padding:7px 10px;color:#647064;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.hero-panel{
+  border:1px solid #35513e;background:#203c2d;color:#f4f1e7;padding:24px;
+  box-shadow:12px 12px 0 #d3cbb9
+}
+.panel-top{display:flex;justify-content:space-between;color:#c3d0c2;font-size:10px;letter-spacing:.13em}
+.monogram{
+  font-size:100px;line-height:1;font-weight:900;letter-spacing:-.1em;color:transparent;
+  -webkit-text-stroke:1px #d9e4d4;margin:32px 0
+}
+.panel-bottom{border-top:1px solid #526b58;padding-top:14px;color:#c3d0c2;font-size:12px}
+.section{padding:82px 0;border-bottom:1px solid var(--line)}
+.section h2{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.045em;margin:8px 0 20px}
+.intro{color:var(--muted);max-width:740px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.facts{border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:140px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fact b{font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:.1em}
+.fact span{color:var(--muted);font-size:14px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.project{
+  background:var(--panel);border:1px solid var(--line);padding:24px;
+  display:flex;flex-direction:column;min-height:245px;transition:transform .2s,border-color .2s,box-shadow .2s
+}
+.project:hover{transform:translateY(-4px);border-color:#8ba28c;box-shadow:0 10px 24px #344b3610}
+.project-top{display:flex;justify-content:space-between;color:var(--blue);font-size:11px;letter-spacing:.14em}
+.project h3{font-size:22px;margin:20px 0 8px}
+.project p{color:var(--muted);font-size:14px;margin:0}
+.project .contrib{margin-top:auto;padding-top:20px;color:#536356;font-size:12px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.skill{border:1px solid var(--line);background:var(--panel);padding:18px}
+.skill h3{font-size:14px;margin:0 0 8px;color:var(--blue)}
+.skill p{font-size:12px;color:var(--muted);margin:0}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.principle{border-top:2px solid var(--lime);background:var(--panel);padding:20px}
+.principle h3{margin:0 0 8px}
+.principle p{font-size:13px;color:var(--muted);margin:0}
+.note{font-size:12px;color:#7a8479;margin-top:18px}
+.contact{
+  border:1px solid #b9c6b5;
+  background:linear-gradient(120deg,#e4eadf,#f8f5ec);
+  padding:34px;display:flex;justify-content:space-between;align-items:center;gap:25px
+}
+.contact h2{margin:5px 0}
+.btn{
+  display:inline-flex;padding:12px 18px;background:var(--blue);color:#fffdf7;
+  font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;
+  transition:background .2s,transform .2s
+}
+.btn:hover{background:#254d35;transform:translateY(-2px)}
+.footer{padding:32px 0;color:var(--muted);font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+::selection{background:#cbd9c6;color:#203c2d}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(max-width:800px){
+  .navlinks{display:none}.hero-inner,.two{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}.principles{grid-template-columns:1fr}
+  .hero{padding:72px 0}.hero-panel{max-width:420px}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 30px)}.projects{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}.fact{grid-template-columns:1fr;gap:4px}
+  .hero h1{font-size:52px}.contact{display:block}.contact .btn{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="brand" href="#home"><span class="mark">AU</span><span>ASAD ULLAH / ENGINEERING</span></a><div class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Capabilities</a><a href="#approach">Approach</a><a href="#contact">Contact</a></div></nav></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow">Engineering portfolio / Pakistan</div><h1>Ideas into<br><span>working systems.</span></h1><p class="lead">I am an engineering student and hands-on builder exploring embedded systems, electronics, robotics and practical product development. I learn by designing, assembling, testing and improving real hardware.</p><div class="tags"><span class="tag">Embedded systems</span><span class="tag">Robotics</span><span class="tag">Electronics</span><span class="tag">Prototyping</span></div></div><aside class="hero-panel"><div class="panel-top"><span>ENGINEERING LOG / 001</span><span>PK</span></div><div class="monogram">AU</div><div class="panel-bottom">BUILD · TEST · DEBUG · ITERATE<br>Focused on practical engineering and tangible outcomes.</div></aside></div></section>
+<section class="section" id="about"><div class="wrap two"><div><div class="eyebrow">01 / Profile</div><h2>Curious by nature.<br>Practical by approach.</h2><p class="intro">My interests sit at the intersection of electronics, mechanical systems and software. I enjoy taking a project from a rough idea to a physical prototype, learning the underlying engineering as I go, and solving the problems that appear during testing.</p><p class="intro">I am particularly interested in robotics, embedded control, mechatronics and connected devices. My work so far has included sensor systems, motor control, PCB fabrication, analog circuits and mechanical construction.</p></div><div class="facts"><div class="fact"><b>Current focus</b><span>Embedded systems, robotics and mechatronics</span></div><div class="fact"><b>Education</b><span>ICS background; currently pursuing an engineering pathway. Institution and degree details can be added when confirmed.</span></div><div class="fact"><b>Working style</b><span>Hands-on prototyping, staged testing, troubleshooting and iterative improvement</span></div><div class="fact"><b>Location</b><span>Pakistan</span></div></div></div></section>
+<section class="section" id="projects"><div class="wrap"><div class="eyebrow">02 / Selected work</div><h2>Projects & practical engineering.</h2><p class="intro">A selection of academic, competition and self-directed builds. Project descriptions focus on the work and technologies involved rather than claiming unverified performance.</p><div class="projects">
+<article class="project"><div class="project-top"><span>01 / EMBEDDED PRODUCT</span><span>DOZNIX</span></div><h3>Smart Medication Dispenser</h3><p>An ESP32-S3-based medication dispenser concept with a local OLED menu, physical controls, a servo-actuated demonstration mechanism and ultrasonic sensing in the current exhibition prototype.</p><div class="contrib">Work: concept development · hardware integration · firmware · mechanism testing</div></article>
+<article class="project"><div class="project-top"><span>02 / ROBOTICS</span><span>LFR</span></div><h3>Multi-sensor Line Follower</h3><p>Competition robot built around an ESP32-S3, 14 reflectance sensors, CD74HC4067 multiplexing, TB6612FNG motor driver, N20 motors and PID-based line tracking.</p><div class="contrib">Work: sensor integration · wiring · calibration · PID tuning · debugging</div></article>
+<article class="project"><div class="project-top"><span>03 / ANALOG ELECTRONICS</span><span>PCB</span></div><h3>Four-Level Water Indicator</h3><p>Microcontroller-free water-level indicator concept using op-amp threshold detection, progressive LEDs and a buzzer at the highest level.</p><div class="contrib">Work: analog design · schematic development · Proteus simulation · PCB layout</div></article>
+<article class="project"><div class="project-top"><span>04 / FABRICATION</span><span>WORKSHOP</span></div><h3>Compact Electromechanical Build</h3><p>A small MDF-based mechanical build combining a recessed battery compartment, copper-wire construction, N20 motor, charging module and motor driver.</p><div class="contrib">Work: fabrication · mechanical assembly · electrical integration</div></article>
+<article class="project"><div class="project-top"><span>05 / POWER ELECTRONICS</span><span>7805</span></div><h3>Linear Voltage Regulator PCB</h3><p>A 7805-based regulated supply project involving circuit assembly, hand-etched PCB fabrication and output-voltage testing.</p><div class="contrib">Work: circuit assembly · PCB fabrication · measurement and verification</div></article>
+<article class="project"><div class="project-top"><span>06 / CONCEPT DESIGN</span><span>UAV</span></div><h3>Drone Frame Concepts</h3><p>Three application-led frame concepts for rescue, emergency medical transport and delivery, with attention to structure, weight and intended use.</p><div class="contrib">Work: concept sketching · layout exploration · design trade-offs</div></article>
+</div><p class="note">Project status: some entries are working prototypes, some are academic designs or concepts. Add photographs, measured results and competition details to each case study as evidence becomes available.</p></div></section>
+<section class="section" id="skills"><div class="wrap"><div class="eyebrow">03 / Technical capabilities</div><h2>Tools, systems and methods.</h2><div class="skills">
+<div class="skill"><h3>Microcontrollers</h3><p>ESP32 / ESP32-S3, Arduino ecosystem, GPIO, PWM, ADC and I²C peripherals.</p></div>
+<div class="skill"><h3>Embedded development</h3><p>Firmware structure, sensor inputs, motor control, OLED interfaces and debugging.</p></div>
+<div class="skill"><h3>Robotics</h3><p>Reflectance sensing, multiplexers, PID tuning, DC motors and motor drivers.</p></div>
+<div class="skill"><h3>Electronics</h3><p>Analog circuits, op-amps, voltage regulation, component selection and testing.</p></div>
+<div class="skill"><h3>PCB work</h3><p>Schematic planning, PCB layout, hand etching, soldering and continuity checks.</p></div>
+<div class="skill"><h3>Prototyping</h3><p>Mechanical assembly, MDF fabrication, basic mechanisms and iterative fit checks.</p></div>
+<div class="skill"><h3>Simulation</h3><p>Proteus circuit simulation and browser-based embedded prototyping tools.</p></div>
+<div class="skill"><h3>Problem solving</h3><p>Isolating faults, testing subsystems independently and refining designs from results.</p></div>
+</div><p class="note">This is a practical working-skill summary, not a claim of professional certification or mastery. Specific software proficiency and experience levels can be added as they are confirmed.</p></div></section>
+<section class="section" id="approach"><div class="wrap"><div class="eyebrow">04 / Engineering approach</div><h2>Make it work. Understand why. Make it better.</h2><div class="principles"><article class="principle"><h3>01 — Break it down</h3><p>Separate a complex build into smaller subsystems that can be tested independently.</p></article><article class="principle"><h3>02 — Measure, don't guess</h3><p>Use readings, observations and repeatable tests to identify the actual source of a problem.</p></article><article class="principle"><h3>03 — Iterate deliberately</h3><p>Improve the design while keeping track of what changed and what the result showed.</p></article></div></div></section>
+<section class="section" id="contact"><div class="wrap contact"><div><div class="eyebrow">05 / Contact</div><h2>Let's build something useful.</h2><p style="margin:0;color:var(--muted)">Open to engineering discussions, project collaborations and learning opportunities.</p><p style="margin:12px 0 0;color:var(--blue);font-weight:700">Email: <a href="mailto:asad.mechtro@gmail.com">asad.mechtro@gmail.com</a></p></div><a class="btn" href="mailto:asad.mechtro@gmail.com">Email me</a></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><span>© <span id="year"></span> ASAD ULLAH / ENGINEERING PORTFOLIO</span><span>Independent personal portfolio · Separate from DozNix brand</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
